@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Juego del Calamar x LaLiga - Panel Oficial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght=500;700&family=Orbitron:wght=700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff1361'/><circle cx='50' cy='55' r='30' fill='%23000'/><path d='M50 35 L75 75 L25 75 Z' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/></svg>">
+    
+    <style>
+        :root {
+            --squid-pink: #ff1361;
+            --squid-cyan: #08f7fe;
+            --squid-green: #01ffc2;
+            --bg-dark: #06080b;
+            --panel-bg: rgba(16, 26, 32, 0.85);
+            --text-light: #c5c6c7;
+            --text-bright: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 19, 97, 0.12) 0px, transparent 40%),
+                radial-gradient(at 100% 100%, rgba(3, 122, 118, 0.15) 0px, transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.008) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.008) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 35px 35px, 35px 35px;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-responsive::-webkit-scrollbar { height: 6px; width: 6px; }
+        .table-responsive::-webkit-scrollbar-track { background: #0b0c10; }
+        .table-responsive::-webkit-scrollbar-thumb { background: var(--squid-pink); border-radius: 3px; }
+        .table-responsive::-webkit-scrollbar-thumb:hover { background: var(--squid-cyan); box-shadow: 0 0 10px var(--squid-cyan); }
+
+        .squid-guard-background { position: fixed; bottom: -20px; right: -10px; width: 350px; height: auto; opacity: 0.12; pointer-events: none; z-index: -1; filter: drop-shadow(0 0 15px var(--squid-pink)); }
+        @media (max-width: 850px) { .squid-guard-background { display: none; } }
+
+        #login-screen, #main-app { display: none; flex-direction: column; flex-grow: 1; padding: 20px; }
+        #login-screen { justify-content: center; align-items: center; background: radial-gradient(circle, #1a0813 0%, var(--bg-dark) 100%); }
+        .login-box { background-color: var(--panel-bg); padding: 40px; border-radius: 6px; border: 2px solid var(--squid-pink); box-shadow: 0 0 25px rgba(255, 19, 97, 0.4); width: 100%; max-width: 400px; text-align: center; backdrop-filter: blur(12px); }
+        .login-box h1 { font-family: 'Changa', sans-serif; color: var(--text-bright); font-size: 24px; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px var(--squid-pink); }
+
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; color: var(--squid-pink); margin-bottom: 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; background-color: #0b0c10; border: 1px solid #45f3ff55; color: #fff; font-size: 16px; outline: none; font-family: inherit; }
+        .input-group input:focus, .input-group select:focus { border-color: var(--squid-cyan); box-shadow: 0 0 10px rgba(8, 247, 254, 0.5); }
+
+        .btn-neon { width: 100%; padding: 14px; background: transparent; border: 2px solid var(--squid-pink); color: var(--squid-pink); font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; border-radius: 4px; cursor: pointer; font-family: 'Changa', sans-serif; transition: 0.3s; }
+        .btn-neon:hover { background: var(--squid-pink); color: #fff; box-shadow: 0 0 25px var(--squid-pink); text-shadow: 0 0 5px #fff; }
+
+        header { background-color: rgba(12, 20, 26, 0.9); border-bottom: 3px solid var(--squid-pink); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 100%; max-width: 800px; margin: 0 auto 20px auto; border-radius: 0 0 6px 6px; }
+        .logo-text { font-family: 'Changa', sans-serif; font-size: 22px; font-weight: bold; color: #fff; letter-spacing: 2px; text-shadow: 0 0 8px var(--squid-pink); }
+        .user-info { display: flex; align-items: center; gap: 15px; }
+        .user-tag { background-color: #0b0c10; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--squid-cyan); color: var(--squid-cyan); font-size: 14px; font-weight: bold; }
+        .btn-logout { background: #b91c1c; color: white; padding: 6px 12px; border: none; cursor: pointer; border-radius: 4px; font-size: 13px; font-family: 'Changa', sans-serif; font-weight: bold; }
+        .btn-logout:hover { background: #991b1b; }
+
+        #tab-admin { display: none !important; }
+        body.is-gestor #tab-admin, body.is-admin #tab-admin { display: flex !important; }
+        body.is-gestor .sub-admin-opt-admin { display: none !important; }
+        body.is-gestor .critical-zone { display: none !important; }
+
+        nav { display: flex; gap: 10px; margin: 0 auto 25px auto; max-width: 800px; width: 100%; background-color: rgba(12, 20, 26, 0.7); border: 1px solid #2d3748; border-radius: 4px; padding: 10px; position: relative; }
+        nav button:not(.hamburger-menu) { flex: 1; text-align: center; padding: 12px 10px; color: var(--text-light); background: transparent; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; text-transform: uppercase; font-size: 13px; font-family: 'Changa', sans-serif; letter-spacing: 1px; border-radius: 4px; }
+        nav button:not(.hamburger-menu):hover, nav button:not(.hamburger-menu).active { color: var(--text-bright); background-color: var(--squid-pink); box-shadow: 0 0 12px var(--squid-pink); text-shadow: 0 0 5px #fff; }
+        
+        .dropdown-menu { position: relative; display: flex; flex: 1; }
+        .dropdown-content { display: none; position: absolute; top: 100%; left: 0; width: 100%; background-color: rgba(12, 20, 26, 0.98); border: 1px solid var(--squid-pink); box-shadow: 0 10px 20px rgba(0,0,0,0.8); z-index: 1000; backdrop-filter: blur(10px); }
+        .dropdown-content button { width: 100% !important; text-align: left !important; padding: 12px 15px !important; box-shadow: none !important; font-family: 'Share Tech Mono', monospace; text-transform: uppercase; }
+        .dropdown-menu:hover .dropdown-content { display: block; }
+
+        .hamburger-menu { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 1001; }
+        .hamburger-menu span { width: 100%; height: 3px; background-color: var(--squid-pink); box-shadow: 0 0 8px var(--squid-pink); transition: 0.3s; display: block; border-radius: 2px; }
+
+        .view-content { display: none; max-width: 800px; width: 100%; margin: 0 auto; animation: fadeIn 0.4s ease-in-out; }
+        .view-content.active { display: block; }
+
+        .panel { background-color: var(--panel-bg); border-radius: 6px; border: 1px solid rgba(255, 19, 97, 0.2); padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(12px); }
+        .panel-title { font-family: 'Changa', sans-serif; font-size: 18px; color: var(--text-bright); margin-bottom: 20px; border-left: 4px solid var(--squid-pink); padding-left: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .status-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-bottom: 10px; width: 100%; }
+        .status-card { background-color: #0c1317; padding: 15px; border-radius: 4px; text-align: center; border: 1px solid #2d3748; }
+        .status-label { font-size: 11px; color: #a0aec0; text-transform: uppercase; margin-bottom: 5px; }
+        .status-value { font-size: 22px; font-weight: bold; color: #fff; }
+        .status-value.highlight { color: var(--squid-pink); text-shadow: 0 0 8px rgba(255, 19, 97, 0.5); }
+        .status-value.led { font-family: 'Orbitron', sans-serif; }
+
+        .table-responsive { overflow-x: auto; margin-bottom: 25px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 5px; background: rgba(8, 14, 20, 0.4); }
+        th, td { border: 1px solid #1a202c; padding: 12px; text-align: center; white-space: nowrap; }
+        th { background-color: rgba(12, 20, 26, 0.9); color: var(--squid-pink); font-family: 'Changa', sans-serif; font-size: 0.9rem; }
+        td { color: #e2e8f0; }
+
+        .table-sticky th:first-child, .table-sticky td:first-child { position: sticky; left: 0; background-color: rgba(12, 20, 26, 0.98); z-index: 10; border-right: 2px solid var(--squid-pink); font-weight: bold; }
+        .table-sticky th:first-child { z-index: 11; }
+
+        #perfil-new-pass, #admin-user-name, #admin-user-pass, #admin-partidos-select-jornada, #selector-reserva,
+        #admin-partidos-inputs-lista select, .tabla-cyber select, .tabla-cyber input,
+        #admin-user-role, #admin-forzar-usuario, #admin-forzar-jornada, #admin-forzar-partido, #admin-forzar-signo,
+        #admin-forzar-equipo-reserva, #admin-comunicado-textarea, #admin-reglas-textarea, .cyber-csv-file-input,
+        #admin-partidos-fecha-limite, #admin-partidos-fecha-inicio { 
+            width: 100%; padding: 10px; background-color: #0b0c10 !important; color: #ffffff !important; 
+            border: 1px solid #45f3ff44 !important; border-radius: 4px; font-family: 'Share Tech Mono', monospace; outline: none; 
+        }
+        #perfil-new-pass:focus, #admin-user-name:focus, #admin-user-pass:focus, #admin-partidos-select-jornada:focus, 
+        #admin-user-role:focus, #admin-forzar-usuario:focus, #admin-forzar-jornada:focus, 
+        #admin-forzar-partido:focus, #admin-forzar-signo:focus, #admin-forzar-equipo-reserva:focus, 
+        #selector-reserva:focus, #admin-comunicado-textarea:focus, #admin-reglas-textarea:focus {
+            border-color: var(--squid-cyan) !important; box-shadow: 0 0 10px rgba(8, 247, 254, 0.5) !important;
+        }
+
+        .cyber-csv-file-input::-webkit-file-upload-button {
+            background: #111a20; color: var(--squid-cyan); border: 1px solid var(--squid-cyan);
+            padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: inherit;
+            text-transform: uppercase; font-weight: bold; transition: 0.2s;
+        }
+        .cyber-csv-file-input::-webkit-file-upload-button:hover { background: var(--squid-cyan); color: #000; box-shadow: 0 0 10px var(--squid-cyan); }
+
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; text-transform: uppercase; }
+        .badge.vivo { background-color: rgba(1, 255, 194, 0.1); color: var(--squid-green); border: 1px solid var(--squid-green); }
+        .badge.eliminado { background-color: rgba(255, 19, 97, 0.1); color: var(--squid-pink); border: 1px solid var(--squid-pink); text-decoration: line-through; }
+
+        .partidos-list { display: flex; flex-direction: column; gap: 12px; }
+        .partido-card { background-color: #0c1317; border: 1px solid #2d3748; border-radius: 4px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .partido-info { display: flex; align-items: center; gap: 15px; font-size: 16px; }
+        .vs-tag { color: var(--squid-pink); font-weight: bold; font-size: 12px; background: rgba(255, 19, 97, 0.1); padding: 2px 6px; border-radius: 3px; }
+
+        .radio-options { display: flex; gap: 10px; }
+        .radio-options label { background-color: #111a20; border: 1px solid #2d3748; padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: 0.2s; font-weight: bold; user-select: none; }
+        .radio-options input { display: none; }
+        .radio-options label:has(input:checked) { background-color: var(--squid-cyan); color: #000; border-color: var(--squid-cyan); box-shadow: 0 0 10px rgba(8, 247, 254, 0.4); }
+        .radio-options label:has(input:disabled) { opacity: 0.4; cursor: not-allowed; }
+        .radio-options.triple label:has(input:checked) { background-color: var(--squid-green); color: #000; border-color: var(--squid-green); box-shadow: 0 0 10px rgba(1, 255, 194, 0.4); }
+        .radio-options.quad label:has(input:checked[value="S"]) { background-color: #eab308; color: #000; border-color: #eab308; box-shadow: 0 0 10px rgba(234, 179, 8, 0.4); }
+
+        .panel-footer-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+        .btn-action { padding: 10px 24px; font-family: 'Changa', sans-serif; font-weight: bold; text-transform: uppercase; border-radius: 4px; cursor: pointer; border: none; transition: 0.2s; }
+        .btn-action.primary { background-color: var(--squid-pink); color: white; box-shadow: 0 0 12px rgba(255, 19, 97, 0.4); }
+        .btn-action.primary:hover { box-shadow: 0 0 20px var(--squid-pink); transform: translateY(-1px); }
+        .btn-action.secondary { background-color: #2d3748; color: #e2e8f0; margin-right: 10px; }
+        .btn-action.secondary:hover { background-color: #4a5568; }
+        .btn-action.danger { background-color: #7f1d1d; color: white; border: 1px solid #b91c1c; }
+        .btn-action.danger:hover { background-color: #991b1b; box-shadow: 0 0 15px #b91c1c; }
+
+        .log-container { background-color: #05070a; border: 1px solid #1a202c; border-radius: 4px; padding: 15px; font-family: 'Courier New', Courier, monospace; font-size: 13px; max-height: 250px; overflow-y: auto; color: #38bdf8; }
+        .log-entry { margin-bottom: 6px; white-space: pre-wrap; border-bottom: 1px solid #1e293b; padding-bottom: 4px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .voto-previo-box { background: rgba(8, 247, 254, 0.05); border: 1px dashed var(--squid-cyan); padding: 15px; border-radius: 4px; margin-bottom: 20px; color: #fff; }
+        @keyframes menuFade { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 🛠️ TAREA 5 APLICADA: Responsive Card Tables & UI */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 12px; align-items: flex-start; }
+            nav button:not(.hamburger-menu) { display: none !important; width: 100%; text-align: left; padding: 12px 15px; }
+            nav.open button:not(.hamburger-menu) { display: block !important; animation: menuFade 0.2s ease-in-out forwards; }
+            .dropdown-menu { flex-direction: column; width: 100%; }
+            .dropdown-content { position: relative; width: 100%; box-shadow: none; border: none; border-left: 2px solid var(--squid-pink); margin-left: 10px; }
+            .hamburger-menu { display: flex !important; }
+
+            /* Tablas a Tarjetas (Modo Mobile) */
+            .tabla-cyber thead { display: none; }
+            .tabla-cyber, .tabla-cyber tbody, .tabla-cyber tr, .tabla-cyber td { display: block; width: 100%; }
+            .tabla-cyber tr { margin-bottom: 15px; border: 1px solid var(--squid-pink); border-radius: 6px; background: rgba(12, 20, 26, 0.6); padding: 10px; }
+            .tabla-cyber td { text-align: right; padding-left: 50%; position: relative; border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+            .tabla-cyber td:last-child { border-bottom: none; }
+            .tabla-cyber td::before { content: attr(data-label); position: absolute; left: 10px; width: 45%; text-align: left; font-weight: bold; color: var(--squid-cyan); font-size: 11px; text-transform: uppercase; white-space: normal; }
+        }
+
+        @media (max-width: 650px) {
+            .admin-partido-row-item { grid-template-columns: 1fr !important; row-gap: 5px; text-align: center; border: 1px dashed rgba(255, 19, 97, 0.3) !important; padding: 15px !important; margin-bottom: 10px; }
+            .admin-partido-row-item span { margin: 2px 0; display: block; }
+            .admin-partido-row-item .btn-logout { margin-top: 5px; padding: 10px; width: 100%; }
+            .partido-card { flex-direction: column; gap: 12px; text-align: center; }
+            .panel { padding: 15px; }
+            header { padding: 10px 15px; }
+            .logo-text { font-size: 18px; }
+            .btn-action { width: 100%; margin-bottom: 10px; }
+            .panel-footer-actions { flex-direction: column; }
+            #admin-partidos-select-jornada, #admin-partidos-fecha-inicio, #admin-partidos-fecha-limite { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="squid-guard-background"></div>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h1>Área de Identificación</h1>
+            <div class="input-group">
+                <label>Número de Sujeto / ID</label>
+                <input type="text" id="login-user" placeholder="Ej: Alfonso" autocomplete="username">
+            </div>
+            <div class="input-group">
+                <label>Clave de Acceso</label>
+                <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button class="btn-neon" onclick="ejecutarAutenticacion()">Acceder al Torneo</button>
+        </div>
+    </div>
+
+    <div id="main-app">
+        <header>
+            <div class="logo-text">SQUID GAME PANELS</div>
+            <div class="user-info">
+                <span class="user-tag" id="display-username">Cargando...</span>
+                <button class="btn-logout" onclick="cerrarSesionLimpiar()">Salir</button>
+            </div>
+        </header>
+
+        <nav id="nav-tabs">
+            <button class="hamburger-menu" onclick="toggleMenuMóvil()">
+                <span></span><span></span><span></span>
+            </button>
+            <button class="active" onclick="cambiarPestañaVisual('view-porra', this)">🗳️ Emitir Voto</button>
+            <button onclick="cambiarPestañaVisual('view-censo', this)">👥 Censo General</button>
+            <button onclick="cambiarPestañaVisual('view-historico', this)">📖 Historial</button>
+            <button onclick="cambiarPestañaVisual('view-reglas', this)">📜 Reglas</button>
+            <button onclick="cambiarPestañaVisual('view-perfil', this)">👤 Mi Cuenta</button>
+            <div class="dropdown-menu" id="tab-admin">
+                <button style="width:100%">⚙️ Gestión Superior</button>
+                <div class="dropdown-content">
+                    <button onclick="cambiarPestañaVisual('view-admin-partidos', this)">🎯 Partidos de Fase</button>
+                    <button onclick="cambiarPestañaVisual('view-admin-resolucion', this)">⚖️ Ajusticiar Fase</button>
+                    <button onclick="cambiarPestañaVisual('view-admin-usuarios', this)">🛠️ Control de Censo</button>
+                    <button onclick="cambiarPestañaVisual('view-admin-comunicado', this)">📢 Editar Comunicado</button>
+                    <button onclick="cambiarPestañaVisual('view-admin-reglas', this)">📝 Editar Reglas</button>
+                    <button onclick="cambiarPestañaVisual('view-admin-logs', this)">🔍 Auditoría Logs</button>
+                </div>
+            </div>
+        </nav>
+
+        <div id="view-porra" class="view-content active">
+            <div class="panel" id="panel-comunicado-contenedor" style="display:none; border: 1px solid var(--squid-cyan); background: rgba(8,247,254,0.02);">
+                <div class="panel-title" style="color:var(--squid-cyan); border-left-color:var(--squid-cyan);">📢 COMUNICADO DE LA ORGANIZACIÓN</div>
+                <div id="comunicado-texto-render" style="white-space: pre-wrap; font-size: 15px; color:#fff; line-height: 1.5;"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">Estado de la Simulación</div>
+                <div class="status-banner">
+                    <div class="status-card">
+                        <div class="status-label">Fase Actual</div>
+                        <div class="status-value highlight led" id="stat-jornada">-</div>
+                    </div>
+                    <div class="status-card">
+                        <div class="status-label">Tu Estado Vital</div>
+                        <div class="status-value" id="stat-estado">-</div>
+                    </div>
+                    <div class="status-card">
+                        <div class="status-label">Cierre de Plazo</div>
+                        <div class="status-value" style="font-size:14px; color:var(--squid-cyan);" id="stat-limite">-</div>
+                    </div>
+                </div>
+                
+                <div id="countdown-container" style="background: rgba(0, 0, 0, 0.4); border: 1px dashed var(--squid-pink); border-radius: 4px; padding: 12px; text-align: center; margin-top: 15px; display: none;">
+                    <span style="color: #a0aec0; font-size: 11px; letter-spacing: 2px; display: block; margin-bottom: 4px;">TIEMPO RESTANTE PARA EL BLOQUEO AUTOMÁTICO</span>
+                    <div id="countdown-timer" style="color: var(--squid-pink); font-family: 'Orbitron', monospace; font-size: 22px; font-weight: bold; letter-spacing: 1px;">00h 00m 00s</div>
+                </div>
+            </div>
+
+            <div class="panel" id="panel-voto-activo">
+                <div class="panel-title">Formulario de Supervivencia</div>
+                <div id="voto-previo-status" class="voto-previo-box" style="display:none;"></div>
+                <div class="partidos-list" id="lista-partidos-votar" style="margin-bottom: 20px;"></div>
+                
+                <div class="input-group" id="contenedor-reserva" style="margin-top: 25px; border-top: 1px dashed #2d3748; padding-top: 20px;">
+                    <label>Equipo Reserva (Por si se suspende el principal)</label>
+                    <select id="selector-reserva"></select>
+                </div>
+
+                <div class="panel-footer-actions"></div>
+            </div>
+        </div>
+
+        <div id="view-censo" class="view-content">
+            <div class="panel" style="border-color: var(--squid-pink);">
+                <div class="panel-title" style="color: var(--squid-pink); border-left-color: var(--squid-pink);">Malla de Supervivencia Operativa</div>
+                <div id="grid-calamar-container" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; justify-content: center; margin-top: 10px;"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">Sujetos Operativos (Supervivientes)</div>
+                <div class="table-responsive">
+                    <table class="tabla-cyber">
+                        <thead><tr><th>Sujeto</th><th>Voto Fase Actual</th><th>Equipos Consumidos</th></tr></thead>
+                        <tbody id="tabla-vivos-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel" style="border-color: rgba(8, 247, 254, 0.4);">
+                <div class="panel-title" style="color: var(--squid-cyan); border-left-color: var(--squid-cyan);">Distribución Táctica por Clubes</div>
+                <div id="agrupacion-equipos-body"></div>
+            </div>
+
+            <div class="panel" style="border-color: rgba(255,19,97,0.4);">
+                <div class="panel-title" style="color: var(--squid-pink); border-left-color: var(--squid-pink);">Sujetos Eliminados (Bajas)</div>
+                <div class="table-responsive">
+                    <table class="tabla-cyber">
+                        <thead><tr><th>Sujeto</th><th>Equipos Consumidos</th></tr></thead>
+                        <tbody id="tabla-eliminados-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-historico" class="view-content">
+            <div class="panel">
+                <div class="panel-title">Registro Histórico de la Competición</div>
+                <div class="table-responsive">
+                    <table class="tabla-cyber table-sticky" id="tabla-historico-matriz">
+                        <thead><tr id="historico-header"><th>Sujeto</th></tr></thead>
+                        <tbody id="historico-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-reglas" class="view-content">
+            <div class="panel">
+                <div class="panel-title" style="color:var(--squid-green); border-left-color:var(--squid-green);">📜 REGLAMENTO COMPLETO DEL TORNEO</div>
+                <div id="reglas-texto-render" style="white-space: pre-wrap; font-size: 15px; color:#fff; line-height: 1.6;">Cargando reglamento...</div>
+            </div>
+        </div>
+
+        <div id="view-perfil" class="view-content">
+            <div class="panel">
+                <div class="panel-title">Security Check</div>
+                <div class="input-group" style="max-width: 400px;">
+                    <label>Nueva Clave de Acceso</label>
+                    <input type="password" id="perfil-new-pass" placeholder="Escribe tu nueva clave" autocomplete="new-password" autocapitalize="none" autocorrect="off">
+                </div>
+                <button class="btn-action primary" onclick="actualizarClavePerfil()">Actualizar Clave</button>
+            </div>
+        </div>
+
+        <div id="view-admin-partidos" class="view-content">
+            <div class="panel">
+                <div class="panel-title">Selector de Fase de Trabajo</div>
+                <div style="display:flex; gap:15px; flex-wrap:wrap; align-items:flex-end; margin-bottom:20px;">
+                    <div style="flex:1; min-width:150px;"><label style="color:var(--squid-pink); font-size:11px; display:block; margin-bottom:4px;">FASE</label><select id="admin-partidos-select-jornada" onchange="cargarPartidosJornadaAdminElegida()"></select></div>
+                    <div style="flex:1; min-width:180px;"><label style="color:var(--squid-green); font-size:11px; display:block; margin-bottom:4px;">APERTURA (INICIO)</label><input type="datetime-local" id="admin-partidos-fecha-inicio"></div>
+                    <div style="flex:1; min-width:180px;"><label style="color:var(--squid-cyan); font-size:11px; display:block; margin-bottom:4px;">CIERRE (LÍMITE)</label><input type="datetime-local" id="admin-partidos-fecha-limite"></div>
+                    <div><button class="btn-action secondary" onclick="guardarFechasFaseAdmin()" style="margin-bottom: 2px;">💾 Consolidar Fechas</button></div>
+                </div>
+            </div>
+            <div class="panel"><div class="panel-title">Configuración Manual de Enfrentamientos</div><div id="admin-partidos-inputs-lista" style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;"></div><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap: wrap; gap: 10px;"><button class="btn-action secondary" onclick="agregarFilaPartidoAdminManual()">➕ Añadir Fila</button><button class="btn-action primary" onclick="guardarPartidosFaseAdmin()">Guardar Cambios de Partidos</button></div></div>
+            
+            <div class="panel sub-admin-opt-admin">
+                <div class="panel-title">CALENDARIO (CSV)</div>
+                <p style="font-size:13px; margin-bottom:15px; color:#a0aec0; line-height: 1.4;">
+                    Estructura obligatoria de importación: Debe incluir cabecera obligatoria (<strong>jornada,local,visitante</strong>) en la primera línea.
+                </p>
+                <input type="file" id="admin-csv-file" class="cyber-csv-file-input" accept=".csv" style="margin-bottom:15px; display:block;">
+                <button class="btn-action primary" onclick="procesarSubidaCalendarioCSV()">Procesar CSV</button>
+            </div>
+        </div>
+        
+        <div id="view-admin-resolucion" class="view-content"><div class="panel"><div class="panel-title" style="color:var(--squid-pink);">Cierre de Fase y Resolución Operativa</div><div id="admin-resolucion-lista-partidos" class="partidos-list"></div><div class="panel-footer-actions"><button class="btn-action danger" onclick="ejecutarResolucionFaseOficial()">Ejecutar Sentencia</button></div></div></div>
+        
+        <div id="view-admin-usuarios" class="view-content">
+            <div class="panel sub-admin-opt-admin">
+                <div class="panel-title">Alta de Nuevo Sujeto</div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:15px; margin-bottom:15px;">
+                    <div><label style="color:var(--squid-pink); font-size:12px; display:block; margin-bottom:4px;">ID</label><input type="text" id="admin-user-name" placeholder="Ej: Sujeto 18"></div>
+                    <div><label style="color:var(--squid-pink); font-size:12px; display:block; margin-bottom:4px;">CLAVE</label><input type="text" id="admin-user-pass" placeholder="Clave cifrada"></div>
+                    <div><label style="color:var(--squid-pink); font-size:12px; display:block; margin-bottom:4px;">ROL</label><select id="admin-user-role"><option value="user">User</option><option value="gestor">Gestor</option><option value="admin">Admin</option></select></div>
+                </div>
+                <button class="btn-action primary" onclick="ejecutarAltaUsuario()">Dar de Alta</button>
+            </div>
+            
+            <div class="panel"><div class="panel-title">Modificación Masiva</div><div class="table-responsive"><table class="tabla-cyber"><thead><tr><th>Sujeto</th><th>Rol</th><th>Estado</th><th>Equipos Usados</th><th>Eliminar</th></tr></thead><tbody id="admin-censo-masivo-body"></tbody></table></div><button class="btn-action primary" onclick="guardarModificacionesMasivasCenso()">Consolidar Cambios</button></div>
+            
+            <div class="panel">
+                <div class="panel-title">Intervención Manual</div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:15px; margin-bottom:15px;">
+                    <div><label style="color:var(--squid-cyan); font-size:12px; display:block; margin-bottom:4px;">SUJETO</label><select id="admin-forzar-usuario" onchange="actualizarPartidosParaForzarManual()"></select></div>
+                    <div><label style="color:var(--squid-cyan); font-size:12px; display:block; margin-bottom:4px;">FASE</label><select id="admin-forzar-jornada" onchange="actualizarPartidosParaForzarManual()"></select></div>
+                    <div><label style="color:var(--squid-cyan); font-size:12px; display:block; margin-bottom:4px;">PARTIDO</label><select id="admin-forzar-partido"></select></div>
+                    <div><label style="color:var(--squid-cyan); font-size:12px; display:block; margin-bottom:4px;">VOTO</label><select id="admin-forzar-signo"><option value="1">1</option><option value="2">2</option></select></div>
+                    <div style="grid-column: span 2;"><label style="color:var(--squid-cyan); font-size:12px; display:block; margin-bottom:4px;">EQUIPO RESERVA (Opcional)</label><select id="admin-forzar-equipo-reserva"></select></div>
+                </div>
+                <button class="btn-action primary" onclick="ejecutarForzadoVotoManual()">Inyectar Voto</button>
+            </div>
+            
+            <div class="panel critical-zone" style="border: 2px solid var(--squid-pink); background: rgba(255, 19, 97, 0.03); padding: 25px;">
+                <div class="panel-title" style="color: var(--squid-pink); margin-bottom: 10px; font-weight: bold;">⚠️ PROTOCOLO DE EMERGENCIA ABSOLUTA</div>
+                <p style="color: #ffffff; font-size: 14px; margin-bottom: 20px; line-height: 1.5; opacity: 0.85;">
+                    Directivas irreversibles del censo global.
+                </p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button class="btn-action danger" onclick="ejecutarResurreccionMasiva()">Resucitar Censo</button>
+                    <button class="btn-action danger" onclick="ejecutarResetTorneoCompleto()">Reset General</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-admin-reglas" class="view-content">
+            <div class="panel">
+                <div class="panel-title">EDITOR DE REGLAS GENERALES</div>
+                <textarea id="admin-reglas-textarea" rows="14" style="margin-bottom:15px; resize: vertical;" placeholder="Redacta las normas inmutables del juego aquí..."></textarea>
+                <button class="btn-action primary" onclick="guardarReglasOficialesAdmin()">Consolidar Reglamento</button>
+            </div>
+        </div>
+        
+        <div id="view-admin-comunicado" class="view-content">
+            <div class="panel">
+                <div class="panel-title">REDACCIÓN DE COMUNICADO</div>
+                <textarea id="admin-comunicado-textarea" rows="8" style="margin-bottom:15px; resize: vertical;" placeholder="Escribe aquí las nuevas órdenes de la organización..."></textarea>
+                <button class="btn-action primary" onclick="guardarComunicadoOficialAdmin()">Publicar Comunicado</button>
+            </div>
+        </div>
+        
+        <div id="view-admin-logs" class="view-content"><div class="panel"><div class="panel-title">Auditoría Logs</div><div class="log-container" id="admin-logs-visor"></div><button class="btn-action secondary" onclick="cargarLogsAuditoriaSistema()">Refrescar</button></div></div>
+    </div>
+
+    <script>
+        let CACHE_DATOS = null;
+        let SESION_USUARIO = null;
+        let SESION_ROL = null;
+        let LISTA_EQUIPOS_GLOBAL = [];
+        let INTERVALO_COUNTDOWN = null;
+
+        function toggleMenuMóvil() { document.getElementById('nav-tabs').classList.toggle('open'); }
+
+        async function refrescarDatosServidor() {
+            try {
+                const r = await fetch('/api/data');
+                if(r.ok) { 
+                    CACHE_DATOS = await r.json(); 
+                    if(CACHE_DATOS.calendario) {
+                        let temp = new Set();
+                        Object.keys(CACHE_DATOS.calendario).forEach(j => {
+                            if(CACHE_DATOS.calendario[j].partidos) {
+                                CACHE_DATOS.calendario[j].partidos.forEach(p => { if(p.local) temp.add(p.local); if(p.visitante) temp.add(p.visitante); });
+                            }
+                        });
+                        LISTA_EQUIPOS_GLOBAL = Array.from(temp).sort();
+                    }
+                }
+            } catch(e) { console.error(e); }
+        }
+
+        function iniciarContadorRegresivoDinamico(fechaLimiteString) {
+            if (INTERVALO_COUNTDOWN) clearInterval(INTERVALO_COUNTDOWN);
+            const container = document.getElementById('countdown-container'); const timerDisplay = document.getElementById('countdown-timer');
+            if (!container || !timerDisplay) return;
+
+            if (!fechaLimiteString) { container.style.display = 'none'; return; }
+            const destino = new Date(fechaLimiteString).getTime();
+
+            function actualizarReloj() {
+                const distancia = destino - new Date().getTime();
+                if (isNaN(distancia) || distancia < 0) {
+                    timerDisplay.innerHTML = "🔒 PLAZO CERRADO / EN JUEGO"; timerDisplay.style.color = "#718096"; container.style.display = 'block';
+                    clearInterval(INTERVALO_COUNTDOWN); return;
+                }
+                const dias = Math.floor(distancia / (1000 * 60 * 60 * 24)); const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60)); const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+                timerDisplay.innerHTML = `⏳ ${dias > 0 ? `${dias}d ` : ''}${String(horas).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(segundos).padStart(2, '0')}s`;
+                timerDisplay.style.color = 'var(--squid-pink)'; container.style.display = 'block';
+            }
+            actualizarReloj(); INTERVALO_COUNTDOWN = setInterval(actualizarReloj, 1000);
+        }
+
+        function cambiarPestañaVisual(idPestaña, botonPresionado) {
+            document.querySelectorAll('.view-content').forEach(v => v.classList.remove('active'));
+            document.getElementById(idPestaña).classList.add('active');
+            document.querySelectorAll('#nav-tabs button').forEach(b => b.classList.remove('active'));
+            if(botonPresionado) {
+                if(botonPresionado.parentElement.classList.contains('dropdown-content')) { document.querySelector('#tab-admin button').classList.add('active'); } 
+                else { botonPresionado.classList.add('active'); }
+            }
+            const nav = document.getElementById('nav-tabs'); if(nav) nav.classList.remove('open');
+
+            if(idPestaña === 'view-reglas') cargarReglasPublicasTablon();
+            if(idPestaña === 'view-admin-reglas') cargarReglasEnEditorAdmin();
+            if(idPestaña === 'view-admin-logs') cargarLogsAuditoriaSistema();
+            if(idPestaña === 'view-admin-partidos') inicializarPestañaPartidosAdminCompleto();
+            if(idPestaña === 'view-admin-resolucion') renderizarResolucionFaseLista();
+            if(idPestaña === 'view-admin-usuarios') renderizarSeccionUsuariosMasivaYCombos();
+        }
+
+        async function cargarReglasPublicasTablon() { try { const r = await fetch('/api/reglas'); if(r.ok) { const d = await r.json(); document.getElementById('reglas-texto-render').innerText = d.reglas; } } catch(e) { document.getElementById('reglas-texto-render').innerText = "Error leyendo reglamento."; } }
+        async function cargarReglasEnEditorAdmin() { try { const r = await fetch('/api/reglas'); if(r.ok) { const d = await r.json(); document.getElementById('admin-reglas-textarea').value = d.reglas; } } catch(e) {} }
+        async function guardarReglasOficialesAdmin() { const txt = document.getElementById('admin-reglas-textarea').value; const r = await fetch('/api/admin/reglas-guardar', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ texto: txt, operador: SESION_USUARIO }) }); if(r.ok) { alert("Reglamento actualizado con éxito."); await refrescarDatosServidor(); } }
+
+        async function ejecutarAutenticacion() {
+            const u = document.getElementById('login-user').value.trim(); const p = document.getElementById('login-pass').value.trim();
+            if(!u || !p) return;
+            const res = await fetch('/api/login', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ usuario: u, password: p }) });
+            if(res.ok) { const data = await res.json(); localStorage.setItem('squid_user', data.usuario); localStorage.setItem('squid_role', data.role); await verificarSesionActiva(); } 
+            else { alert("Credenciales incorrectas."); }
+        }
+
+        async function verificarSesionActiva() {
+            const u = localStorage.getItem('squid_user'); const r = localStorage.getItem('squid_role');
+            if(u && r) {
+                SESION_USUARIO = u; SESION_ROL = r;
+                document.body.className = r === 'admin' ? 'is-admin' : (r === 'gestor' ? 'is-gestor' : '');
+                document.getElementById('display-username').innerText = `${u.toUpperCase()} [Sujeto ${(r==='admin'||r==='gestor')?r.toUpperCase():'Común'}]`;
+                document.getElementById('login-screen').style.display = 'none'; document.getElementById('main-app').style.display = 'flex';
+                await refrescarDatosServidor(); actualizarInterfaz();
+            } else { document.getElementById('main-app').style.display = 'none'; document.getElementById('login-screen').style.display = 'flex'; }
+        }
+
+        function cerrarSesionLimpiar() { localStorage.clear(); SESION_USUARIO = null; SESION_ROL = null; verificarSesionActiva(); }
+
+        function actualizarInterfaz() {
+            if(!CACHE_DATOS) return;
+            const conf = CACHE_DATOS.configuracion; const userObj = CACHE_DATOS.jugadores[SESION_USUARIO];
+            document.getElementById('stat-jornada').innerText = `JORNADA ${conf.jornada_actual}`;
+            
+            if(userObj) {
+                const est = userObj.estado; const el = document.getElementById('stat-estado');
+                el.innerText = est.toUpperCase(); el.className = `status-value ${est === 'vivo' ? 'badge vivo' : 'badge eliminado'}`;
+            }
+            if(CACHE_DATOS.comunicado && CACHE_DATOS.comunicado.trim() !== "") {
+                document.getElementById('panel-comunicado-contenedor').style.display = 'block'; document.getElementById('comunicado-texto-render').innerText = CACHE_DATOS.comunicado;
+                const ta = document.getElementById('admin-comunicado-textarea'); if(ta) ta.value = CACHE_DATOS.comunicado;
+            } else { document.getElementById('panel-comunicado-contenedor').style.display = 'none'; }
+
+            const claveJor = `jornada_${conf.jornada_actual}`; 
+            const infoJornada = CACHE_DATOS.calendario ? CACHE_DATOS.calendario[claveJor] : null;
+            
+            if(infoJornada && infoJornada.fecha_limite) {
+                const f = new Date(infoJornada.fecha_limite); document.getElementById('stat-limite').innerText = f.toLocaleString('es-ES');
+                iniciarContadorRegresivoDinamico(infoJornada.fecha_limite);
+            } else {
+                document.getElementById('stat-limite').innerText = "Sin límite establecido";
+                iniciarContadorRegresivoDinamico(null);
+            }
+            renderizarFormularioVotacionPropio(infoJornada, userObj); renderizarCensoGeneralTablas(); renderizarHistorialHistoricoMatriz();
+        }
+
+        function renderizarFormularioVotacionPropio(infoJornada, userObj) {
+            const container = document.getElementById('lista-partidos-votar'); const statusPrevio = document.getElementById('voto-previo-status');
+            const actionContainer = document.querySelector('#panel-voto-activo .panel-footer-actions');
+            const selectReserva = document.getElementById('selector-reserva'); const contReserva = document.getElementById('contenedor-reserva');
+            
+            if(!container || !statusPrevio || !selectReserva) return;
+            container.innerHTML = ""; statusPrevio.style.display = "none"; selectReserva.innerHTML = `<option value="">-- Elige equipo reserva --</option>`;
+            
+            const isCerrado = CACHE_DATOS.votos_publicos_calculados;
+
+            if(!userObj || userObj.estado !== 'vivo') { 
+                container.innerHTML = `<p style="color:var(--squid-pink); padding:20px; text-align:center;">🔴 ESTÁS ELIMINADO.</p>`; 
+                contReserva.style.display = 'none'; actionContainer.innerHTML = ''; return; 
+            }
+            
+            if(userObj.voto_jornada) { 
+                statusPrevio.style.display = "block"; 
+                let textoPrevio = `<strong>Predicción Registrada:</strong> Titular <strong>${userObj.voto_jornada.equipoQuemado}</strong>`;
+                if(userObj.voto_jornada.reserva) { textoPrevio += ` / Reserva <strong>${userObj.voto_jornada.reserva.equipoQuemado}</strong>`; }
+                statusPrevio.innerHTML = textoPrevio; 
+            }
+            
+            if(!infoJornada || !infoJornada.partidos || infoJornada.partidos.length === 0) { 
+                container.innerHTML = `<p style="padding:20px; text-align:center;">Esperando encuentros...</p>`; 
+                contReserva.style.display = 'none'; actionContainer.innerHTML = ''; return; 
+            }
+
+            contReserva.style.display = isCerrado ? 'none' : 'block';
+            let htmlOptionsReserva = `<option value="">-- Elige equipo reserva --</option>`;
+            const yaUsadosGlobal = userObj.equipos_usados || [];
+
+            infoJornada.partidos.forEach(p => {
+                const card = document.createElement('div'); card.className = "partido-card";
+                const yaUsadoLocal = yaUsadosGlobal.includes(p.local); const yaUsadoVis = yaUsadosGlobal.includes(p.visitante);
+                
+                let checked1 = (userObj.voto_jornada && userObj.voto_jornada.partidoId == p.id && userObj.voto_jornada.voto === '1') ? 'checked' : '';
+                let checked2 = (userObj.voto_jornada && userObj.voto_jornada.partidoId == p.id && userObj.voto_jornada.voto === '2') ? 'checked' : '';
+                let disabledStr = isCerrado ? 'disabled' : '';
+
+                card.innerHTML = `
+                    <div class="partido-info"><span style="${yaUsadoLocal ? 'text-decoration:line-through; opacity:0.4;' : 'font-weight:bold;'}">${p.local}</span><span class="vs-tag">VS</span><span style="${yaUsadoVis ? 'text-decoration:line-through; opacity:0.4;' : 'font-weight:bold;'}">${p.visitante}</span></div>
+                    <div class="radio-options">
+                        <label style="${yaUsadoLocal ? 'opacity:0.2; pointer-events:none;' : ''}"><input type="radio" name="porra_calamar_titular" value="1" data-partidoid="${p.id}" data-local="${p.local}" data-vis="${p.visitante}" ${checked1} ${disabledStr}> 1</label>
+                        <label style="${yaUsadoVis ? 'opacity:0.2; pointer-events:none;' : ''}"><input type="radio" name="porra_calamar_titular" value="2" data-partidoid="${p.id}" data-local="${p.local}" data-vis="${p.visitante}" ${checked2} ${disabledStr}> 2</label>
+                    </div>`;
+                container.appendChild(card);
+
+                if(!yaUsadoLocal) htmlOptionsReserva += `<option value="${p.local}" data-pid="${p.id}" data-signo="1">${p.local}</option>`;
+                if(!yaUsadoVis) htmlOptionsReserva += `<option value="${p.visitante}" data-pid="${p.id}" data-signo="2">${p.visitante}</option>`;
+            });
+
+            if (!isCerrado) {
+                selectReserva.innerHTML = htmlOptionsReserva;
+                if(userObj.voto_jornada && userObj.voto_jornada.reserva) { selectReserva.value = userObj.voto_jornada.reserva.equipoQuemado; }
+                actionContainer.innerHTML = `<button class="btn-action primary" onclick="enviarPrediccionJugador()">Confirmar Envío Seguro</button>`;
+            } else { actionContainer.innerHTML = `<div style="width:100%; text-align:center; padding:15px; background: rgba(255,19,97,0.1); border: 1px dashed var(--squid-pink); color: var(--squid-pink); font-weight:bold; letter-spacing:1px; border-radius: 4px;">🔒 FASE BLOQUEADA / EN JUEGO</div>`; }
+        }
+
+        async function enviarPrediccionJugador() {
+            const inputs = document.querySelectorAll('#lista-partidos-votar input[type="radio"]:checked');
+            if(inputs.length === 0) { alert("Debes seleccionar un equipo TITULAR."); return; }
+            const selected = inputs[0]; const partidoId = selected.getAttribute('data-partidoid'); const signo = selected.value;
+            const equipoQuemado = signo === '1' ? selected.getAttribute('data-local') : selected.getAttribute('data-vis');
+            const selectReserva = document.getElementById('selector-reserva'); const equipoReserva = selectReserva.value;
+            
+            if(!equipoReserva) { alert("Debes seleccionar obligatoriamente un equipo RESERVA."); return; }
+            if(equipoQuemado === equipoReserva) { alert("TITULAR y RESERVA no pueden ser el mismo equipo."); return; }
+
+            const optReserva = selectReserva.options[selectReserva.selectedIndex];
+            const payloadVoto = { 
+                partidoId: parseInt(partidoId), voto: signo, equipoQuemado: equipoQuemado,
+                reserva: { partidoId: parseInt(optReserva.getAttribute('data-pid')), voto: optReserva.getAttribute('data-signo'), equipoQuemado: equipoReserva }
+            };
+
+            const res = await fetch('/api/votar', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ jugador: SESION_USUARIO, voto: payloadVoto }) });
+            if(res.ok) { alert("Predicción inyectada."); await refrescarDatosServidor(); actualizarInterfaz(); } else { const err = await res.json(); alert(err.msg || "Error."); }
+        }
+
+        function renderizarCensoGeneralTablas() {
+            const tbodyVivos = document.getElementById('tabla-vivos-body'); const tbodyElim = document.getElementById('tabla-eliminados-body');
+            const panelAgrupacion = document.getElementById('agrupacion-equipos-body'); const gridCalamar = document.getElementById('grid-calamar-container');
+
+            if(!tbodyVivos || !tbodyElim || !panelAgrupacion || !gridCalamar) return; 
+            tbodyVivos.innerHTML = ""; tbodyElim.innerHTML = ""; gridCalamar.innerHTML = "";
+            if(!CACHE_DATOS || !CACHE_DATOS.jugadores) return;
+
+            // 🛠️ TAREA 1 APLICADA: Avatar de image_6cda06.png inyectado en el Grid
+            Object.keys(CACHE_DATOS.jugadores).sort((a,b)=>a.localeCompare(b)).forEach(n => {
+                const u = CACHE_DATOS.jugadores[n]; const item = document.createElement('div'); const esVivo = u.estado === 'vivo';
+                item.style = `position: relative; background: #0c1317; border: 2px solid ${esVivo ? 'var(--squid-green)' : 'var(--squid-pink)'}; padding: 12px 6px; text-align: center; border-radius: 4px; box-shadow: 0 0 8px ${esVivo ? 'rgba(1,255,194,0.1)' : 'rgba(255,19,97,0.1)'};`;
+                item.innerHTML = `
+                    <img src="image_6cda06.png" style="width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 8px auto; display: block; object-fit: cover; border: 2px solid ${esVivo ? 'var(--squid-green)' : 'var(--squid-pink)'};" alt="Avatar">
+                    <div style="font-size: 13px; font-weight: bold; color: #fff; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${n}</div>
+                    <div style="font-size: 10px; color: ${esVivo ? 'var(--squid-green)' : 'var(--squid-pink)'};">${esVivo ? 'OPERATIVO' : 'ELIMINADO'}</div>
+                `;
+                if (!esVivo) {
+                    const xOverlay = document.createElement('div');
+                    xOverlay.style = "position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(255,19,97,0.2); display:flex; align-items:center; justify-content:center; font-size: 38px; font-weight:900; color: var(--squid-pink); pointer-events: none; font-family: 'Orbitron', sans-serif;";
+                    xOverlay.innerText = "X"; item.appendChild(xOverlay);
+                }
+                gridCalamar.appendChild(item);
+            });
+
+            if (!CACHE_DATOS.votos_publicos_calculados) {
+                panelAgrupacion.innerHTML = `<div style="text-align:center; padding: 20px; color: var(--squid-pink); border: 1px dashed var(--squid-pink); border-radius: 4px; font-weight: bold; letter-spacing: 1px;">🔒 MATRIZ DE SELECCIÓN ENCRIPTADA HASTA EL CIERRE DE FASE</div>`;
+            } else {
+                let conteoEquipos = {};
+                Object.values(CACHE_DATOS.jugadores).forEach(u => { if (u.estado === 'vivo' && u.voto_jornada && u.voto_jornada.equipoQuemado) { let eq = u.voto_jornada.equipoQuemado; conteoEquipos[eq] = (conteoEquipos[eq] || 0) + 1; } });
+                if (Object.keys(conteoEquipos).length === 0) { panelAgrupacion.innerHTML = `<div style="text-align:center; padding: 15px; color: #a0aec0;">Sin predicciones registradas para esta fase.</div>`; } 
+                else {
+                    let htmlAgrupado = `<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top: 10px;">`;
+                    Object.entries(conteoEquipos).sort((a,b) => b[1] - a[1]).forEach(([eq, count]) => {
+                        htmlAgrupado += `<div style="background: rgba(8, 247, 254, 0.05); border: 1px solid var(--squid-cyan); border-radius: 4px; padding: 10px 15px; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: #fff; font-weight: bold; text-transform: uppercase;">${eq}</span><span style="background: var(--squid-cyan); color: #000; padding: 2px 8px; border-radius: 12px; font-weight: bold; font-size: 14px;">${count}</span>
+                        </div>`;
+                    });
+                    htmlAgrupado += `</div>`; panelAgrupacion.innerHTML = htmlAgrupado;
+                }
+            }
+
+            // 🛠️ TAREAS 6 y 7 APLICADAS: Tablas limpias sin columna ESTADO + Responsive Data-labels
+            Object.keys(CACHE_DATOS.jugadores).sort((a,b)=>a.localeCompare(b)).forEach(nombre => {
+                const u = CACHE_DATOS.jugadores[nombre]; const equiposStr = u.equipos_usados ? u.equipos_usados.join(', ') : '';
+                if(u.estado === 'vivo') {
+                    let estadoVoto = "⏳ Pendiente"; if(CACHE_DATOS.votos_publicos_calculados) { estadoVoto = u.voto_jornada ? `✔️ ${u.voto_jornada.equipoQuemado}` : "❌ N.P."; } else if(u.voto_jornada) { estadoVoto = "🔒 Oculto"; }
+                    if(nombre === SESION_USUARIO && u.voto_jornada) { estadoVoto = `🔒 Tit: ${u.voto_jornada.equipoQuemado}`; }
+                    const tr = document.createElement('tr'); 
+                    tr.innerHTML = `<td data-label="Sujeto"><strong>${nombre}</strong></td><td data-label="Voto Fase Actual">${estadoVoto}</td><td data-label="Equipos Consumidos">${equiposStr}</td>`; 
+                    tbodyVivos.appendChild(tr);
+                } else { 
+                    const tr = document.createElement('tr'); 
+                    tr.innerHTML = `<td data-label="Sujeto"><span style="text-decoration:line-through; opacity:0.6;">${nombre}</span></td><td data-label="Equipos Consumidos">${equiposStr}</td>`; 
+                    tbodyElim.appendChild(tr); 
+                }
+            });
+        }
+
+        function renderizarHistorialHistoricoMatriz() {
+            if(!CACHE_DATOS || !CACHE_DATOS.configuracion) return;
+            const jAct = CACHE_DATOS.configuracion.jornada_actual; const header = document.getElementById('historico-header'); const body = document.getElementById('historico-body');
+            if(!header || !body) return; header.innerHTML = "<th>Sujeto</th>"; body.innerHTML = "";
+            for(let i = 1; i < jAct; i++) { const th = document.createElement('th'); th.innerText = `J${i}`; header.appendChild(th); }
+            Object.keys(CACHE_DATOS.jugadores).sort((a,b)=>a.localeCompare(b)).forEach(nombre => {
+                const u = CACHE_DATOS.jugadores[nombre]; const tr = document.createElement('tr'); let html = `<td><strong>${nombre}</strong></td>`;
+                for(let i = 1; i < jAct; i++) {
+                    const h = u.historico ? u.historico[`jornada_${i}`] : null;
+                    if(h) { html += h.resultado === 'vivo' ? `<td style="color:var(--squid-green); font-size:13px; font-weight:bold;">${h.equipoQuemado}</td>` : `<td style="color:var(--squid-pink); font-size:13px; text-decoration:line-through; opacity:0.65;">${h.equipoQuemado || 'N.P'}</td>`; } 
+                    else { html += `<td>-</td>`; }
+                }
+                tr.innerHTML = html; body.appendChild(tr);
+            });
+        }
+        
+        async function inicializarPestañaPartidosAdminCompleto() { if(!CACHE_DATOS) await refrescarDatosServidor(); const sel = document.getElementById('admin-partidos-select-jornada'); if(!sel) return; if(sel.options.length === 0) { for(let i=1;i<=38;i++){ let opt=document.createElement('option'); opt.value=i; opt.innerText=`Jornada ${i}`; sel.appendChild(opt); } } sel.value = CACHE_DATOS.configuracion.jornada_actual; cargarPartidosJornadaAdminElegida(); }
+        
+        function cargarPartidosJornadaAdminElegida() { 
+            const sel = document.getElementById('admin-partidos-select-jornada'); if(!sel) return; 
+            const clave = `jornada_${sel.value}`; const jData = CACHE_DATOS.calendario ? CACHE_DATOS.calendario[clave] : null; 
+            
+            if(jData && jData.fecha_limite) { document.getElementById('admin-partidos-fecha-limite').value = jData.fecha_limite.substring(0, 16); } else { document.getElementById('admin-partidos-fecha-limite').value = ""; }
+            if(jData && jData.fecha_inicio) { document.getElementById('admin-partidos-fecha-inicio').value = jData.fecha_inicio.substring(0, 16); } else { document.getElementById('admin-partidos-fecha-inicio').value = ""; }
+            
+            const lista = document.getElementById('admin-partidos-inputs-lista'); lista.innerHTML = ""; 
+            if(jData && jData.partidos && jData.partidos.length > 0) { jData.partidos.forEach(p => { agregarFilaPartidoAdminManual(p.id, p.local, p.visitante); }); } 
+            else { for(let i=1;i<=10;i++) agregarFilaPartidoAdminManual(i, "", ""); } 
+        }
+        
+        function agregarFilaPartidoAdminManual(idForzado = null, locSel = "", visSel = "") { 
+            const lista = document.getElementById('admin-partidos-inputs-lista'); const total = lista.querySelectorAll('.admin-partido-row-item').length; const nuevoId = idForzado || (total + 1); const div = document.createElement('div'); div.className = "admin-partido-row-item"; div.style = "display:grid; grid-template-columns: 50px 1fr 40px 1fr 50px; gap:10px; align-items:center; background:rgba(255,255,255,0.02); padding:6px; border-radius:4px;"; div.setAttribute('data-id', nuevoId); 
+            let sL = `<select class="p-local"><option value="">-- Local --</option>`; LISTA_EQUIPOS_GLOBAL.forEach(e => sL += `<option value="${e}" ${e===locSel?'selected':''}>${e}</option>`); sL += `</select>`; 
+            let sV = `<select class="p-visitante"><option value="">-- Visitante --</option>`; LISTA_EQUIPOS_GLOBAL.forEach(e => sV += `<option value="${e}" ${e===visSel?'selected':''}>${e}</option>`); sV += `</select>`; 
+            div.innerHTML = `<span style="color:var(--squid-pink); font-weight:bold; text-align:center;">#${nuevoId}</span>${sL}<span style="color:#4a5568; text-align:center; font-weight:bold;">VS</span>${sV}<button class="btn-logout" style="padding:4px; font-size:11px;" onclick="this.parentElement.remove(); reindexarNumeracionPartidosAdmin();">🗑️</button>`; lista.appendChild(div); 
+        }
+        
+        function reindexarNumeracionPartidosAdmin() { document.querySelectorAll('.admin-partido-row-item').forEach((f, idx) => { const nId = idx + 1; f.setAttribute('data-id', nId); f.querySelector('span').innerText = `#${nId}`; }); }
+        
+        // 🛠️ TAREA 5 APLICADA: Función exclusiva para el botón de Consolidar Fechas
+        async function guardarFechasFaseAdmin() {
+            const num = parseInt(document.getElementById('admin-partidos-select-jornada').value);
+            const fL = document.getElementById('admin-partidos-fecha-limite').value;
+            const fI = document.getElementById('admin-partidos-fecha-inicio').value;
+            const r = await fetch('/api/admin/establecer-fechas', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ numJornada: num, fechaLimite: fL, fechaInicio: fI }) });
+            if(r.ok) { alert("Fechas consolidadas con éxito."); await refrescarDatosServidor(); actualizarInterfaz(); }
+        }
+
+        async function guardarPartidosFaseAdmin() { 
+            const num = parseInt(document.getElementById('admin-partidos-select-jornada').value); 
+            let arr = []; let ok = true; 
+            document.querySelectorAll('.admin-partido-row-item').forEach(f => { const id = parseInt(f.getAttribute('data-id')); const l = f.querySelector('.p-local').value; const v = f.querySelector('.p-visitante').value; if(l && v) arr.push({ id, local: l, visitante: v }); else if(l || v) ok = false; }); 
+            if(!ok) return alert("Filas incompletas."); if(arr.length === 0) return alert("Fase vacía."); 
+            const r = await fetch('/api/admin/guardar-partidos', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ numJornada: num, partidos: arr }) }); 
+            if(r.ok) { alert("Partidos guardados con éxito."); await refrescarDatosServidor(); actualizarInterfaz(); } 
+        }
+
+        function renderizarResolucionFaseLista() { 
+            const container = document.getElementById('admin-resolucion-lista-partidos'); if(!container || !CACHE_DATOS) return; container.innerHTML = ""; const clave = `jornada_${CACHE_DATOS.configuracion.jornada_actual}`; const jData = CACHE_DATOS.calendario ? CACHE_DATOS.calendario[clave] : null; if(!jData || !jData.partidos || jData.partidos.length === 0) { container.innerHTML = `<p style="padding:20px; text-align:center;">No hay encuentros.</p>`; return; } 
+            jData.partidos.forEach(p => { 
+                const card = document.createElement('div'); card.className = "partido-card"; 
+                card.innerHTML = `<div class="partido-info"><strong>#${p.id}</strong> - <span>${p.local}</span> <span class="vs-tag">VS</span> <span>${p.visitante}</span></div>
+                <div class="radio-options triple quad">
+                    <label><input type="radio" name="res_partido_${p.id}" value="1" checked> 1</label>
+                    <label><input type="radio" name="res_partido_${p.id}" value="X"> X</label>
+                    <label><input type="radio" name="res_partido_${p.id}" value="2"> 2</label>
+                    <label><input type="radio" name="res_partido_${p.id}" value="S"> S</label>
+                </div>`; container.appendChild(card); 
+            }); 
+        }
+
+        async function ejecutarResolucionFaseOficial() { const inputs = document.querySelectorAll('#admin-resolucion-lista-partidos input[type="radio"]:checked'); let res = {}; inputs.forEach(i => res[i.name.replace('res_partido_', '')] = i.value); if(Object.keys(res).length === 0) return alert("Sin partidos."); if(confirm("¿Ejecutar sentencia de fase?")) { const r = await fetch('/api/admin/ajusticiar-jornada', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ resultados: res }) }); if(r.ok) { const d = await r.json(); alert(`Sentencia completada. Nueva fase J${d.nuevaJornada}`); await refrescarDatosServidor(); actualizarInterfaz(); cambiarPestañaVisual('view-censo'); } } }
+        
+        function renderizarSeccionUsuariosMasivaYCombos() { const tbody = document.getElementById('admin-censo-masivo-body'); if(!tbody || !CACHE_DATOS || !CACHE_DATOS.jugadores) return; tbody.innerHTML = ""; Object.keys(CACHE_DATOS.jugadores).sort().forEach(n => { const u = CACHE_DATOS.jugadores[n]; const tr = document.createElement('tr'); tr.innerHTML = `<td data-label="Sujeto"><strong>${n}</strong></td><td data-label="Rol"><select class="m-rol" data-user="${n}"><option value="user" ${u.role==='user'?'selected':''}>User</option><option value="gestor" ${u.role==='gestor'?'selected':''}>Gestor</option><option value="admin" ${u.role==='admin'?'selected' : ''}>Admin</option></select></td><td data-label="Estado"><select class="m-estado" data-user="${n}"><option value="vivo" ${u.estado==='vivo'?'selected':''}>VIVO</option><option value="eliminado" ${u.estado==='eliminado'?'selected':''}>ELIMINADO</option></select></td><td data-label="Equipos Usados"><input type="text" class="m-equipos" data-user="${n}" value="${u.equipos_usados?u.equipos_usados.join(', '):''}"></td><td data-label="Acción"><button class="btn-logout" onclick="ejecutarBajaUsuario('${n}')">🗑️ Eliminar</button></td>`; tbody.appendChild(tr); }); actualizarComboJugadoresAdmin(); }
+        
+        function actualizarComboJugadoresAdmin() { 
+            const sel = document.getElementById('admin-forzar-usuario'); if(!sel || !CACHE_DATOS) return; const v = sel.value; sel.innerHTML = ""; Object.keys(CACHE_DATOS.jugadores).sort().forEach(n => { let opt = document.createElement('option'); opt.value = n; opt.innerText = n; sel.appendChild(opt); }); if(v && CACHE_DATOS.jugadores[v]) sel.value = v; 
+            const sJ = document.getElementById('admin-forzar-jornada'); if(sJ && sJ.options.length === 0) { for(let i=1;i<=38;i++){ let opt=document.createElement('option'); opt.value=i; opt.innerText=`Jornada ${i}`; sJ.appendChild(opt); } sJ.value = CACHE_DATOS.configuracion.jornada_actual; } 
+            actualizarPartidosParaForzarManual(); 
+        }
+
+        function actualizarPartidosParaForzarManual() { 
+            const j = document.getElementById('admin-forzar-jornada').value; const sel = document.getElementById('admin-forzar-partido'); const selReserva = document.getElementById('admin-forzar-equipo-reserva'); if(!sel || !selReserva || !CACHE_DATOS) return; 
+            sel.innerHTML = ""; selReserva.innerHTML = `<option value="">-- Sin reserva --</option>`; const jData = CACHE_DATOS.calendario ? CACHE_DATOS.calendario[`jornada_${j}`] : null; 
+            if(jData && jData.partidos && jData.partidos.length > 0) { 
+                jData.partidos.forEach(p => { 
+                    let opt = document.createElement('option'); opt.value = p.id; opt.innerText = `#${p.id}: ${p.local} VS ${p.visitante}`; sel.appendChild(opt); 
+                    let oL = document.createElement('option'); oL.value = JSON.stringify({id: p.id, signo: '1', eq: p.local}); oL.innerText = p.local; selReserva.appendChild(oL);
+                    let oV = document.createElement('option'); oV.value = JSON.stringify({id: p.id, signo: '2', eq: p.visitante}); oV.innerText = p.visitante; selReserva.appendChild(oV);
+                }); 
+            } else { let opt = document.createElement('option'); opt.value = ""; opt.innerText = "Sin partidos"; sel.appendChild(opt); } 
+        }
+
+        async function ejecutarForzadoVotoManual() { const u = document.getElementById('admin-forzar-usuario').value, j = document.getElementById('admin-forzar-jornada').value, p = document.getElementById('admin-forzar-partido').value, s = document.getElementById('admin-forzar-signo').value; const vReservaData = document.getElementById('admin-forzar-equipo-reserva').value; if(!u||!j||!p) return alert("Datos incompletos."); let objReserva = null; if(vReservaData) { const pR = JSON.parse(vReservaData); objReserva = { partidoId: pR.id, voto: pR.signo, equipoQuemado: pR.eq }; } const r = await fetch('/api/admin/forzar-voto-manual', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ operador: SESION_USUARIO, username: u, jornada: j, partidoId: p, signo: s, reserva: objReserva }) }); if(r.ok) { alert("Voto inyectado."); await refrescarDatosServidor(); actualizarInterfaz(); } }
+        async function guardarModificacionesMasivasCenso() { let mods = {}; document.querySelectorAll('#admin-censo-masivo-body tr').forEach(tr => { const u = tr.querySelector('.m-rol').getAttribute('data-user'); mods[u] = { nuevoRol: tr.querySelector('.m-rol').value, nuevoEstado: tr.querySelector('.m-estado').value, nuevosEquipos: tr.querySelector('.m-equipos').value }; }); const r = await fetch('/api/usuarios/actualizar-masivo', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ operador: SESION_USUARIO, modificaciones: mods }) }); if(r.ok) { alert("Censo modificado."); await refrescarDatosServidor(); actualizarInterfaz(); renderizarSeccionUsuariosMasivaYCombos(); } }
+        async function ejecutarAltaUsuario() { const u = document.getElementById('admin-user-name').value.trim(), p = document.getElementById('admin-user-pass').value.trim(), r = document.getElementById('admin-user-role').value; if(!u||!p) return alert("Faltan datos."); const res = await fetch('/api/usuarios/crear', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ operador: SESION_USUARIO, username: u, password: p, role: r }) }); if(res.ok) { alert("Alta completada."); document.getElementById('admin-user-name').value = ""; document.getElementById('admin-user-pass').value = ""; await refrescarDatosServidor(); renderizarSeccionUsuariosMasivaYCombos(); } }
+        async function ejecutarBajaUsuario(u) { if(confirm(`¿Borrar a ${u}?`)) { const r = await fetch('/api/usuarios/eliminar', { method: 'POST', headers: {'Content-Type':'any/json'}, body: JSON.stringify({ operador: SESION_USUARIO, username: u }) }); if(r.ok) { await refrescarDatosServidor(); renderizarSeccionUsuariosMasivaYCombos(); } } }
+        async function guardarComunicadoOficialAdmin() { const t = document.getElementById('admin-comunicado-textarea').value; const r = await fetch('/api/admin/comunicado-guardar', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ texto: t }) }); if(r.ok || r.status===200) { alert("Publicado con éxito."); await refrescarDatosServidor(); actualizarInterfaz(); } }
+        async function cargarLogsAuditoriaSistema() { const container = document.getElementById('admin-logs-visor'); if(!container) return; container.innerHTML = "Leyendo registros..."; try { const r = await fetch('/api/logs'); if(r.ok) { const d = await r.json(); container.innerHTML = ""; if(!d.logs || d.logs.length === 0) { container.innerHTML = "Vacío."; return; } d.logs.forEach(l => { const div = document.createElement('div'); div.className = "log-entry"; div.innerText = l; container.appendChild(div); }); } } catch(e) { container.innerHTML = "Error."; } }
+        function procesarSubidaCalendarioCSV() { const fI = document.getElementById('admin-csv-file'); if(!fI.files || fI.files.length === 0) return alert("Selecciona un CSV."); const reader = new FileReader(); reader.onload = async function(e) { const lines = e.target.result.split(/\r?\n/); let jP = {}; for(let i=1; i<lines.length; i++) { const line = lines[i].trim(); if(!line) continue; const col = line.split(','); if(col.length < 3) continue; const num = parseInt(col[0].trim()); const l = col[1].trim(); const v = col[2].trim(); if(isNaN(num)||!l||!v) continue; const k = `jornada_${num}`; if(!jP[k]) jP[k] = { partidos: [], fecha_limite: "" }; jP[k].partidos.push({ id: jP[k].partidos.length + 1, local: l, visitante: v }); } if(Object.keys(jP).length === 0) return alert("CSV Inválido."); const r = await fetch('/api/admin/cargar-calendario-csv', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ jornadasProcesadas: jP, operador: SESION_USUARIO }) }); if(r.ok) { alert("Calendario importado."); fI.value = ""; await refrescarDatosServidor(); actualizarInterfaz(); cargarPartidosJornadaAdminElegida(); } }; reader.readAsText(fI.files[0], 'ISO-8859-1'); }
+
+        async function actualizarClavePerfil() { 
+            const p = document.getElementById('perfil-new-pass').value.trim(); if(!p) return alert("Clave inválida."); 
+            const r = await fetch('/api/usuario/actualizar-perfil', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ jugador: SESION_USUARIO, password: p }) }); 
+            if(r.ok) { alert("Clave cambiada con éxito."); document.getElementById('perfil-new-pass').value = ""; await refrescarDatosServidor(); actualizarInterfaz(); } 
+        }
+
+        async function ejecutarResurreccionMasiva() { if(confirm("¿Revivir sujetos?")) { await fetch('/api/admin/resucitar-todos', {method:'POST'}); await refrescarDatosServidor(); actualizarInterfaz(); if(document.getElementById('view-admin-usuarios').classList.contains('active')) renderizarSeccionUsuariosMasivaYCombos(); } }
+        async function ejecutarResetTorneoCompleto() { if(confirm("🚨 ¡RESET TOTAL!")) { await fetch('/api/reset-equipos', {method:'POST'}); cerrarSesionLimpiar(); } }
+
+        window.onload = async function() { await verificarSesionActiva(); };
+    </script>
+</body>
+</html>

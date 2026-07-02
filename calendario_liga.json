@@ -1,0 +1,373 @@
+{
+  "equipos": [
+    "Alemania",
+    "Arabia Saudi",
+    "Argelia",
+    "Argentina",
+    "Australia",
+    "Austria",
+    "Bélgica",
+    "Bosnia",
+    "Brasil",
+    "Cabo verde",
+    "Canadá",
+    "Catar",
+    "Colombia",
+    "Corea del Sur",
+    "Costa de Marfil",
+    "Croacia",
+    "Curazao",
+    "Ecuador",
+    "Egipto",
+    "Escocia",
+    "España",
+    "Estados Unidos",
+    "Francia",
+    "Ghana",
+    "Haití",
+    "Inglaterra",
+    "Irak",
+    "Irán",
+    "Japón",
+    "Jordania",
+    "Marruecos",
+    "México",
+    "Noruega",
+    "Nueva Zelanda",
+    "Países Bajos",
+    "Panamá",
+    "Paraguay",
+    "Portugal",
+    "Rep. Checa",
+    "Rep. del Congo",
+    "Senegal",
+    "Sudáfrica",
+    "Suecia",
+    "Suiza",
+    "Túnez",
+    "Turquía",
+    "Uruguay",
+    "Uzbekistán"
+  ],
+  "jornadas": {
+    "jornada_1": {
+      "partidos": [],
+      "fecha_limite": ""
+    },
+    "jornada_5": {
+      "partidos": [
+        {
+          "id": 1,
+          "local": "Países Bajos",
+          "visitante": "Suecia"
+        },
+        {
+          "id": 2,
+          "local": "Alemania",
+          "visitante": "Costa de Marfil"
+        },
+        {
+          "id": 3,
+          "local": "Ecuador",
+          "visitante": "Curazao"
+        },
+        {
+          "id": 4,
+          "local": "Túnez",
+          "visitante": "Japón"
+        },
+        {
+          "id": 5,
+          "local": "España",
+          "visitante": "Arabia Saudi"
+        },
+        {
+          "id": 6,
+          "local": "Bélgica",
+          "visitante": "Irán"
+        },
+        {
+          "id": 7,
+          "local": "Uruguay",
+          "visitante": "Cabo Verde"
+        },
+        {
+          "id": 8,
+          "local": "Nueva Zelanda",
+          "visitante": "Egipto"
+        }
+      ],
+      "fecha_limite": "2026-06-21T22:01"
+    },
+    "jornada_6": {
+      "partidos": [
+        {
+          "id": 1,
+          "local": "Argentina",
+          "visitante": "Austria"
+        },
+        {
+          "id": 2,
+          "local": "Francia",
+          "visitante": "Irak"
+        },
+        {
+          "id": 3,
+          "local": "Noruega",
+          "visitante": "Senegal"
+        },
+        {
+          "id": 4,
+          "local": "Jordania",
+          "visitante": "Argelia"
+        },
+        {
+          "id": 5,
+          "local": "Portugal",
+          "visitante": "Uzbekistán"
+        },
+        {
+          "id": 6,
+          "local": "Inglaterra",
+          "visitante": "Ghana"
+        },
+        {
+          "id": 7,
+          "local": "Panamá",
+          "visitante": "Croacia"
+        },
+        {
+          "id": 8,
+          "local": "Colombia",
+          "visitante": "Rep. del Congo"
+        }
+      ],
+      "fecha_limite": "2026-06-22T15:00"
+    },
+    "jornada_7": {
+      "partidos": [
+        {
+          "id": 1,
+          "local": "Suiza",
+          "visitante": "Canadá"
+        },
+        {
+          "id": 2,
+          "local": "Bosnia y herzeg.",
+          "visitante": "Catar"
+        },
+        {
+          "id": 3,
+          "local": "Escocia",
+          "visitante": "Brasil"
+        },
+        {
+          "id": 4,
+          "local": "Marruecos",
+          "visitante": "Haití"
+        },
+        {
+          "id": 5,
+          "local": "Rep. checa",
+          "visitante": "México"
+        },
+        {
+          "id": 6,
+          "local": "Sudáfrica",
+          "visitante": "Corea del sur"
+        },
+        {
+          "id": 7,
+          "local": "Curazao",
+          "visitante": "Costa de Marfil"
+        },
+        {
+          "id": 8,
+          "local": "Ecuador",
+          "visitante": "Alemania"
+        },
+        {
+          "id": 9,
+          "local": "Japón",
+          "visitante": "Suecia"
+        },
+        {
+          "id": 10,
+          "local": "Túnez",
+          "visitante": "Países Bajos"
+        },
+        {
+          "id": 11,
+          "local": "Turquía",
+          "visitante": "Estados Unidos"
+        },
+        {
+          "id": 12,
+          "local": "Paraguay",
+          "visitante": "Australia"
+        }
+      ],
+      "fecha_limite": "2026-06-24T15:00"
+    },
+    "jornada_8": {
+      "partidos": [
+        {
+          "id": 1,
+          "local": "Noruega",
+          "visitante": "Francia"
+        },
+        {
+          "id": 2,
+          "local": "Senegal",
+          "visitante": "Irak"
+        },
+        {
+          "id": 3,
+          "local": "Cabo Verde",
+          "visitante": "Arabia Saudi"
+        },
+        {
+          "id": 4,
+          "local": "Uruguay",
+          "visitante": "España"
+        },
+        {
+          "id": 5,
+          "local": "Egipto",
+          "visitante": "Irán"
+        },
+        {
+          "id": 6,
+          "local": "Nueva Zelanda",
+          "visitante": "Bélgica"
+        },
+        {
+          "id": 7,
+          "local": "Croacia",
+          "visitante": "Ghana"
+        },
+        {
+          "id": 8,
+          "local": "Panamá",
+          "visitante": "Inglaterra"
+        },
+        {
+          "id": 9,
+          "local": "Colombia",
+          "visitante": "Portugal"
+        },
+        {
+          "id": 10,
+          "local": "Rep. del Congo",
+          "visitante": "Uzbekistán"
+        },
+        {
+          "id": 11,
+          "local": "Argelia",
+          "visitante": "Austria"
+        },
+        {
+          "id": 12,
+          "local": "Jordania",
+          "visitante": "Argentina"
+        }
+      ],
+      "fecha_limite": "2026-06-26T15:00"
+    },
+    "jornada_9": {
+      "partidos": [
+        {
+          "id": 1,
+          "local": "Canadá",
+          "visitante": "Sudáfrica"
+        },
+        {
+          "id": 2,
+          "local": "Brasil",
+          "visitante": "Japón"
+        },
+        {
+          "id": 3,
+          "local": "Alemania",
+          "visitante": "Paraguay"
+        },
+        {
+          "id": 4,
+          "local": "Países Bajos",
+          "visitante": "Marruecos"
+        },
+        {
+          "id": 5,
+          "local": "Costa de Marfil",
+          "visitante": "Noruega"
+        },
+        {
+          "id": 6,
+          "local": "Francia",
+          "visitante": "Suecia"
+        },
+        {
+          "id": 7,
+          "local": "México",
+          "visitante": "Ecuador"
+        },
+        {
+          "id": 8,
+          "local": "Inglaterra",
+          "visitante": "Rep. del Congo"
+        }
+      ],
+      "fecha_limite": "2026-06-28T15:00"
+    },
+    "jornada_10": {
+      "partidos": [
+        {
+          "id": 1,
+          "local": "Bélgica",
+          "visitante": "Senegal"
+        },
+        {
+          "id": 2,
+          "local": "Estados Unidos",
+          "visitante": "Bosnia y herzeg."
+        },
+        {
+          "id": 3,
+          "local": "España",
+          "visitante": "Austria"
+        },
+        {
+          "id": 4,
+          "local": "Portugal",
+          "visitante": "Croacia"
+        },
+        {
+          "id": 5,
+          "local": "Suiza",
+          "visitante": "Argelia"
+        },
+        {
+          "id": 6,
+          "local": "Australia",
+          "visitante": "Egipto"
+        },
+        {
+          "id": 7,
+          "local": "Argentina",
+          "visitante": "Cabo Verde"
+        },
+        {
+          "id": 8,
+          "local": "Colombia",
+          "visitante": "Ghana"
+        }
+      ],
+      "fecha_limite": "2026-07-01T21:00"
+    },
+    "jornada_11": {
+      "partidos": [],
+      "fecha_limite": "2026-07-04T15:00",
+      "fecha_inicio": "2026-07-04T00:00"
+    }
+  }
+}

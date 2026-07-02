@@ -1,0 +1,715 @@
+{
+  "configuracion": {
+    "jornada_actual": 10,
+    "jornada_comenzada": false
+  },
+  "jugadores": {
+    "Faubert": {
+      "password": "Admin",
+      "role": "admin",
+      "estado": "vivo",
+      "equipos_usados": [
+        "Croacia",
+        "Países bajos",
+        "Senegal",
+        "México"
+      ],
+      "voto_jornada": {
+        "partidoId": 2,
+        "voto": "1",
+        "equipoQuemado": "Estados Unidos",
+        "reserva": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Egipto"
+        },
+        "hora_voto": "2026-07-01T14:17:27.892Z"
+      },
+      "historico": {
+        "jornada_6": {
+          "partidoId": "7",
+          "voto": "2",
+          "equipoQuemado": "Croacia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": "10",
+          "voto": "2",
+          "equipoQuemado": "Países bajos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 2,
+          "voto": "1",
+          "equipoQuemado": "Senegal",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 7,
+          "voto": "1",
+          "equipoQuemado": "México",
+          "resultado": "vivo"
+        }
+      }
+    },
+    "Mangas": {
+      "password": "123",
+      "role": "gestor",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Francia",
+        "Costa de marfil",
+        "Inglaterra",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": 2,
+          "voto": "1",
+          "equipoQuemado": "Francia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 7,
+          "voto": "2",
+          "equipoQuemado": "Costa de marfil",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 8,
+          "voto": "2",
+          "equipoQuemado": "Inglaterra",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Jon": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Croacia",
+        "Costa de marfil",
+        "Bélgica",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": 7,
+          "voto": "2",
+          "equipoQuemado": "Croacia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 7,
+          "voto": "2",
+          "equipoQuemado": "Costa de marfil",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Bélgica",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Pablo": {
+      "password": "123",
+      "role": "user",
+      "estado": "vivo",
+      "equipos_usados": [
+        "Croacia",
+        "Costa de marfil",
+        "Bélgica",
+        "Canadá"
+      ],
+      "voto_jornada": {
+        "partidoId": 2,
+        "voto": "1",
+        "equipoQuemado": "Estados Unidos",
+        "reserva": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Egipto"
+        },
+        "jornada": 10,
+        "hora_voto": "2026-07-01T18:23:57.691Z (Forzado)"
+      },
+      "historico": {
+        "jornada_6": {
+          "partidoId": 7,
+          "voto": "2",
+          "equipoQuemado": "Croacia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 7,
+          "voto": "2",
+          "equipoQuemado": "Costa de marfil",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Bélgica",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 1,
+          "voto": "1",
+          "equipoQuemado": "Canadá",
+          "resultado": "vivo"
+        }
+      }
+    },
+    "Gilga": {
+      "password": "g1lg@",
+      "role": "user",
+      "estado": "vivo",
+      "equipos_usados": [
+        "Colombia",
+        "Costa de marfil",
+        "Senegal",
+        "Canadá"
+      ],
+      "voto_jornada": {
+        "partidoId": 2,
+        "voto": "1",
+        "equipoQuemado": "Estados Unidos",
+        "reserva": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Portugal"
+        },
+        "jornada": 10,
+        "hora_voto": "2026-07-01T18:24:09.160Z (Forzado)"
+      },
+      "historico": {
+        "jornada_6": {
+          "partidoId": "8",
+          "voto": "1",
+          "equipoQuemado": "Colombia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 7,
+          "voto": "2",
+          "equipoQuemado": "Costa de marfil",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 2,
+          "voto": "1",
+          "equipoQuemado": "Senegal",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 1,
+          "voto": "1",
+          "equipoQuemado": "Canadá",
+          "resultado": "vivo"
+        }
+      }
+    },
+    "Admin": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Portugal",
+        "Marruecos",
+        "Inglaterra",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": "5",
+          "voto": "1",
+          "equipoQuemado": "Portugal",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 8,
+          "voto": "2",
+          "equipoQuemado": "Inglaterra",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Fonso": {
+      "password": "123",
+      "role": "user",
+      "estado": "vivo",
+      "equipos_usados": [
+        "Francia",
+        "Marruecos",
+        "Inglaterra",
+        "Brasil"
+      ],
+      "voto_jornada": {
+        "partidoId": 2,
+        "voto": "1",
+        "equipoQuemado": "Estados Unidos",
+        "reserva": {
+          "partidoId": 7,
+          "voto": "1",
+          "equipoQuemado": "Argentina"
+        },
+        "hora_voto": "2026-07-01T14:17:30.026Z"
+      },
+      "historico": {
+        "jornada_6": {
+          "partidoId": "2",
+          "voto": "1",
+          "equipoQuemado": "Francia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": "4",
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 8,
+          "voto": "2",
+          "equipoQuemado": "Inglaterra",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 2,
+          "voto": "1",
+          "equipoQuemado": "Brasil",
+          "resultado": "vivo"
+        }
+      }
+    },
+    "Xema": {
+      "password": "Raquel212",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Croacia",
+        "Marruecos",
+        "Senegal",
+        "Países Bajos"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": "7",
+          "voto": "2",
+          "equipoQuemado": "Croacia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": "4",
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 2,
+          "voto": "1",
+          "equipoQuemado": "Senegal",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Países Bajos",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Herre": {
+      "password": "123",
+      "role": "user",
+      "estado": "vivo",
+      "equipos_usados": [
+        "Croacia",
+        "Costa de marfil",
+        "Bélgica",
+        "Canadá"
+      ],
+      "voto_jornada": {
+        "partidoId": 2,
+        "voto": "1",
+        "equipoQuemado": "Estados Unidos",
+        "reserva": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Portugal"
+        },
+        "jornada": 10,
+        "hora_voto": "2026-07-01T18:24:22.020Z (Forzado)"
+      },
+      "historico": {
+        "jornada_6": {
+          "partidoId": "7",
+          "voto": "2",
+          "equipoQuemado": "Croacia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 7,
+          "voto": "2",
+          "equipoQuemado": "Costa de marfil",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Bélgica",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 1,
+          "voto": "1",
+          "equipoQuemado": "Canadá",
+          "resultado": "vivo"
+        }
+      }
+    },
+    "Edu": {
+      "password": "123",
+      "role": "user",
+      "estado": "vivo",
+      "equipos_usados": [
+        "Francia",
+        "Marruecos",
+        "Inglaterra",
+        "México"
+      ],
+      "voto_jornada": {
+        "partidoId": 5,
+        "voto": "1",
+        "equipoQuemado": "Suiza",
+        "reserva": {
+          "partidoId": 3,
+          "voto": "2",
+          "equipoQuemado": "Austria"
+        },
+        "jornada": 10,
+        "hora_voto": "2026-07-01T18:24:53.374Z (Forzado)"
+      },
+      "historico": {
+        "jornada_6": {
+          "partidoId": 2,
+          "voto": "1",
+          "equipoQuemado": "Francia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 8,
+          "voto": "2",
+          "equipoQuemado": "Inglaterra",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 7,
+          "voto": "1",
+          "equipoQuemado": "México",
+          "resultado": "vivo"
+        }
+      }
+    },
+    "Facu": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Portugal",
+        "Estados unidos"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": "5",
+          "voto": "1",
+          "equipoQuemado": "Portugal",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 11,
+          "voto": "2",
+          "equipoQuemado": "Estados unidos",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Money": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Colombia",
+        "Marruecos",
+        "Bélgica",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": "8",
+          "voto": "1",
+          "equipoQuemado": "Colombia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Bélgica",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Cesar": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Portugal",
+        "Marruecos",
+        "Inglaterra",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": 5,
+          "voto": "1",
+          "equipoQuemado": "Portugal",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 8,
+          "voto": "2",
+          "equipoQuemado": "Inglaterra",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Eterno": {
+      "password": "eternoRENE",
+      "role": "user",
+      "estado": "vivo",
+      "equipos_usados": [
+        "Portugal",
+        "Marruecos",
+        "Senegal",
+        "Inglaterra"
+      ],
+      "voto_jornada": {
+        "partidoId": 2,
+        "voto": "1",
+        "equipoQuemado": "Estados Unidos",
+        "reserva": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Portugal"
+        },
+        "jornada": 10,
+        "hora_voto": "2026-07-01T18:25:01.892Z (Forzado)"
+      },
+      "historico": {
+        "jornada_6": {
+          "partidoId": "5",
+          "voto": "1",
+          "equipoQuemado": "Portugal",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 2,
+          "voto": "1",
+          "equipoQuemado": "Senegal",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 8,
+          "voto": "1",
+          "equipoQuemado": "Inglaterra",
+          "resultado": "vivo"
+        }
+      }
+    },
+    "Cris": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Argentina",
+        "Marruecos",
+        "Inglaterra",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": 1,
+          "voto": "1",
+          "equipoQuemado": "Argentina",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 8,
+          "voto": "2",
+          "equipoQuemado": "Inglaterra",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Daniel": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Francia",
+        "Marruecos",
+        "Bélgica",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": "2",
+          "voto": "1",
+          "equipoQuemado": "Francia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Bélgica",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    },
+    "Coco": {
+      "password": "123",
+      "role": "user",
+      "estado": "eliminado",
+      "equipos_usados": [
+        "Croacia",
+        "Marruecos",
+        "Bélgica",
+        "Alemania"
+      ],
+      "voto_jornada": null,
+      "historico": {
+        "jornada_6": {
+          "partidoId": "7",
+          "voto": "2",
+          "equipoQuemado": "Croacia",
+          "resultado": "vivo"
+        },
+        "jornada_7": {
+          "partidoId": 4,
+          "voto": "1",
+          "equipoQuemado": "Marruecos",
+          "resultado": "vivo"
+        },
+        "jornada_8": {
+          "partidoId": 6,
+          "voto": "2",
+          "equipoQuemado": "Bélgica",
+          "resultado": "vivo"
+        },
+        "jornada_9": {
+          "partidoId": 3,
+          "voto": "1",
+          "equipoQuemado": "Alemania",
+          "resultado": "fallo"
+        }
+      }
+    }
+  }
+}

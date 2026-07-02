@@ -1,0 +1,162 @@
+{"timestamp":"2026-06-21T00:47:24.897Z","level":"LOG","message":"Servidor activo en http://localhost:3000"}
+{"timestamp":"2026-06-21T00:47:25.302Z","level":"LOG","message":"Servidor activo en http://localhost:3000"}
+{"timestamp":"2026-06-21T00:47:27.848Z","level":"LOG","message":"Servidor activo en http://localhost:3000"}
+{"timestamp":"2026-06-21T00:51:25.197Z","level":"LOG","message":"Servidor activo en http://localhost:3000"}
+{"timestamp":"2026-06-21T00:51:26.662Z","level":"LOG","message":"[LOGIN-TRY] Intento de acceso para el usuario: Faubert"}
+{"timestamp":"2026-06-21T00:51:26.662Z","level":"LOG","message":"[LOGIN-SUCCESS] ¡Acceso concedido para!: Faubert"}
+{"timestamp":"2026-06-21T01:00:54.656Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T01:01:09.808Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T01:14:26.618Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T01:53:31.222Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T02:04:26.884Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T02:58:45.377Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T02:58:47.879Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T03:09:05.525Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T04:27:17.315Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T05:51:14.136Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T07:02:36.999Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T07:02:44.404Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T09:51:35.279Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T10:59:28.152Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T11:03:03.923Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T12:06:23.325Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T12:50:02.857Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T13:08:21.569Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T13:57:36.460Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T15:05:56.507Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T15:06:01.542Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T16:46:59.957Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T18:23:17.070Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:05:11.240Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:07:47.362Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:08:31.794Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:26:07.029Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:29:07.068Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:34:21.207Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:34:40.218Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T21:59:56.085Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T22:12:42.852Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T22:20:19.914Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-21T23:18:09.516Z","level":"ERROR","message":"Error: ENOENT: no such file or directory, stat '/home/u158030104/domains/juegodelcalamar.eu/nodejs/index.html'"}
+{"timestamp":"2026-06-21T23:21:31.302Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T00:25:05.595Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T02:27:19.182Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T03:50:33.501Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T04:58:27.032Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T06:04:41.453Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T06:46:52.926Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T07:24:02.845Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T07:24:03.806Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T07:26:22.682Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T08:27:31.551Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T09:28:04.194Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T11:00:40.881Z","level":"LOG","message":"Servidor activo de forma segura en puerto 3000"}
+{"timestamp":"2026-06-22T11:16:54.954Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T11:16:56.144Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T12:18:58.767Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T13:35:57.311Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T14:31:19.467Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T14:43:14.005Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T15:12:26.590Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T17:11:09.145Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T17:38:23.326Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T18:19:48.835Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T19:14:42.154Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T21:57:35.481Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-22T23:56:00.998Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T01:12:15.602Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T01:58:21.503Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T02:53:32.413Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T03:05:33.416Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T04:15:10.617Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T04:20:21.411Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T05:32:31.513Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T07:12:11.795Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T08:13:23.220Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T09:27:03.124Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T13:06:51.696Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T13:38:56.859Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T14:44:51.920Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T15:21:54.795Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T16:14:21.145Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T19:31:43.044Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T21:29:43.071Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-23T22:36:03.032Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T00:26:42.795Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T03:27:35.193Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T06:25:03.419Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T07:26:46.796Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T08:01:59.157Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T10:37:54.750Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T11:12:25.582Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T12:35:09.338Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T15:12:14.964Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T16:14:12.258Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T19:28:00.210Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T20:34:39.158Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T22:43:53.283Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-24T23:01:14.452Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T02:13:21.509Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T03:04:46.847Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T05:25:58.523Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T07:04:05.710Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T08:30:23.409Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T11:00:24.829Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T11:00:46.896Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T12:51:45.570Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T15:20:49.065Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T17:19:36.187Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T19:02:51.778Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T20:36:46.244Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T22:12:21.858Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-25T23:52:52.749Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T02:27:06.369Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T03:32:00.988Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T06:19:15.026Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T07:22:58.901Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T07:32:39.027Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T08:30:02.782Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T09:37:34.919Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T11:23:01.833Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T12:42:38.935Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T13:48:19.280Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T16:25:24.622Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T18:53:54.056Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T20:08:40.154Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-26T21:31:29.959Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-27T04:07:33.490Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-27T08:42:32.269Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-27T12:15:28.691Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-27T14:00:27.152Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-27T16:54:18.134Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T03:02:58.765Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T04:47:21.111Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T06:39:17.862Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T09:22:02.687Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T10:53:43.748Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T14:20:41.620Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T16:33:40.713Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T17:51:12.832Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-28T20:19:13.158Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-29T07:47:01.621Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-29T13:16:36.633Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-29T15:09:01.828Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-29T16:16:34.310Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-29T17:24:38.133Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T02:46:58.963Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T03:51:17.636Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T05:46:59.267Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T07:14:39.649Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T11:16:59.328Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T12:22:45.962Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T13:57:32.148Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T16:15:53.852Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T17:30:46.546Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T23:18:52.431Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-06-30T23:18:56.058Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-07-01T03:48:54.825Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-07-01T04:57:18.190Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-07-01T07:01:53.200Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-07-01T08:12:21.746Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-07-01T08:35:55.212Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
+{"timestamp":"2026-07-01T11:28:35.258Z","level":"LOG","message":"Servidor de simulación elástico y seguro en puerto 3000"}
